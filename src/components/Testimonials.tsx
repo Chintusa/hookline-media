@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Star, X, Video, ExternalLink } from "lucide-react";
+import { Play, Star, X, Video } from "lucide-react";
 import {
   VIDEO_TESTIMONIALS,
   TEXT_TESTIMONIALS,
@@ -8,6 +8,7 @@ import {
 } from "../data/hookline";
 import { trackEvent } from "../utils/tracking";
 import { useModalA11y } from "../hooks/useModalA11y";
+import DriveVideoPlayer from "./DriveVideoPlayer";
 
 /**
  * =====================================================================
@@ -183,24 +184,12 @@ export default function Testimonials() {
 
               <div className="mt-4 flex aspect-video w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-white/15 bg-black text-center">
                 {activeVideo.videoUrl ? (
-                  activeVideo.videoUrl.includes("drive.google.com") ? (
-                    <iframe
-                      src={activeVideo.videoUrl}
-                      title={activeVideo.name}
-                      allow="autoplay; fullscreen"
-                      allowFullScreen
-                      loading="lazy"
-                      className="h-full w-full border-0"
-                    />
-                  ) : (
-                    <video
-                      src={activeVideo.videoUrl}
-                      controls
-                      autoPlay
-                      playsInline
-                      className="h-full w-full object-contain"
-                    />
-                  )
+                  <DriveVideoPlayer
+                    streamUrl={activeVideo.streamUrl}
+                    embedUrl={activeVideo.videoUrl}
+                    posterUrl={activeVideo.posterUrl}
+                    title={activeVideo.name}
+                  />
                 ) : (
                   <>
                     <Video className="h-8 w-8 text-lime-accent" />
@@ -213,18 +202,6 @@ export default function Testimonials() {
                   </>
                 )}
               </div>
-
-              {activeVideo.driveViewUrl && (
-                <a
-                  href={activeVideo.driveViewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 bg-obsidian/80 px-4 py-2.5 text-xs font-semibold text-muted transition-colors hover:border-white/30 hover:text-ink"
-                >
-                  Open Video in Google Drive
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-              )}
             </motion.div>
           </motion.div>
         )}

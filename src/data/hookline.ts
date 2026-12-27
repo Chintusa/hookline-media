@@ -294,10 +294,10 @@ export interface WorkSample {
   summary: string;
   detail: string;
   deliverables: string[];
-  /** Google Drive /preview embed URL */
+  /** Direct Google Drive MP4 stream (HTML5 <video> with CORS) */
+  streamUrl?: string;
+  /** Google Drive /preview iframe fallback URL */
   videoUrl?: string;
-  /** Direct Google Drive /view fallback URL */
-  driveViewUrl?: string;
   /** Lightweight local poster thumbnail under /public/testimonials/ */
   posterUrl?: string;
   /** Live proof image path under /public/proof/ */
@@ -320,8 +320,8 @@ export const WORK_SAMPLES: WorkSample[] = [
       "Kinetic caption styling",
       "Tight movement jump-cuts",
     ],
+    streamUrl: "https://drive.usercontent.google.com/download?id=1Cvw_Z9scoNcz3AqqKdoBRycXsMrrnULj&export=download&confirm=t",
     videoUrl: "https://drive.google.com/file/d/1Cvw_Z9scoNcz3AqqKdoBRycXsMrrnULj/preview",
-    driveViewUrl: "https://drive.google.com/file/d/1Cvw_Z9scoNcz3AqqKdoBRycXsMrrnULj/view",
     posterUrl: "/testimonials/testimonial-2-poster.jpg",
   },
   {
@@ -339,8 +339,8 @@ export const WORK_SAMPLES: WorkSample[] = [
       "Sound & rhythm pacing",
       "Save-worthy evergreen format",
     ],
+    streamUrl: "https://drive.usercontent.google.com/download?id=1giTdx4v0pWSqnVNp5z2IUawOlalAgjNn&export=download&confirm=t",
     videoUrl: "https://drive.google.com/file/d/1giTdx4v0pWSqnVNp5z2IUawOlalAgjNn/preview",
-    driveViewUrl: "https://drive.google.com/file/d/1giTdx4v0pWSqnVNp5z2IUawOlalAgjNn/view",
     posterUrl: "/testimonials/balance-routine-poster.jpg",
   },
   {
@@ -358,8 +358,8 @@ export const WORK_SAMPLES: WorkSample[] = [
       "Storytelling arc pacing",
       "Share-driven hook audio",
     ],
+    streamUrl: "https://drive.usercontent.google.com/download?id=1xLQ_kYxD1FpkckAVnnM9scn8gZzvwJeu&export=download&confirm=t",
     videoUrl: "https://drive.google.com/file/d/1xLQ_kYxD1FpkckAVnnM9scn8gZzvwJeu/preview",
-    driveViewUrl: "https://drive.google.com/file/d/1xLQ_kYxD1FpkckAVnnM9scn8gZzvwJeu/view",
     posterUrl: "/testimonials/testimonial-1-poster.jpg",
   },
   {
@@ -394,8 +394,8 @@ export const WORK_SAMPLES: WorkSample[] = [
       "Bold kinetic caption styling",
       "Platform-ready export",
     ],
+    streamUrl: "https://drive.usercontent.google.com/download?id=1azOSYvs_I4qcCRgSFFDIx6tXyi7tP8if&export=download&confirm=t",
     videoUrl: "https://drive.google.com/file/d/1azOSYvs_I4qcCRgSFFDIx6tXyi7tP8if/preview",
-    driveViewUrl: "https://drive.google.com/file/d/1azOSYvs_I4qcCRgSFFDIx6tXyi7tP8if/view",
     posterUrl: "/testimonials/sample-vid5-poster.jpg",
   },
   {
@@ -413,8 +413,8 @@ export const WORK_SAMPLES: WorkSample[] = [
       "Bullet-point hook edits",
       "Reliable weekly turnaround",
     ],
+    streamUrl: "https://drive.usercontent.google.com/download?id=1eth1_WBtkfnOdRUJg0k0xy9YADyjG2ml&export=download&confirm=t",
     videoUrl: "https://drive.google.com/file/d/1eth1_WBtkfnOdRUJg0k0xy9YADyjG2ml/preview",
-    driveViewUrl: "https://drive.google.com/file/d/1eth1_WBtkfnOdRUJg0k0xy9YADyjG2ml/view",
     posterUrl: "/testimonials/peter-hachaj-poster.jpg",
   },
 ];
@@ -425,8 +425,8 @@ export interface VideoTestimonial {
   niche: string;
   quote: string;
   duration: string;
+  streamUrl?: string;
   videoUrl: string;
-  driveViewUrl?: string;
   posterUrl?: string;
 }
 
@@ -449,8 +449,8 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     quote:
       "Vamsi at Hookline Media helps me with my Instagram and Facebook—cutting long-form videos into short, specific bullet-point clips. Very responsive, on time, and communicative. I totally recommend him.",
     duration: "0:53",
+    streamUrl: "https://drive.usercontent.google.com/download?id=1eth1_WBtkfnOdRUJg0k0xy9YADyjG2ml&export=download&confirm=t",
     videoUrl: "https://drive.google.com/file/d/1eth1_WBtkfnOdRUJg0k0xy9YADyjG2ml/preview",
-    driveViewUrl: "https://drive.google.com/file/d/1eth1_WBtkfnOdRUJg0k0xy9YADyjG2ml/view",
     posterUrl: "/testimonials/peter-hachaj-poster.jpg",
   },
   {
@@ -460,8 +460,8 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     quote:
       "High-retention fitness coaching edits—turning raw gym demonstrations into crisp, scroll-stopping Reels with clear hook titles and live timers.",
     duration: "0:25",
+    streamUrl: "https://drive.usercontent.google.com/download?id=1Cvw_Z9scoNcz3AqqKdoBRycXsMrrnULj&export=download&confirm=t",
     videoUrl: "https://drive.google.com/file/d/1Cvw_Z9scoNcz3AqqKdoBRycXsMrrnULj/preview",
-    driveViewUrl: "https://drive.google.com/file/d/1Cvw_Z9scoNcz3AqqKdoBRycXsMrrnULj/view",
     posterUrl: "/testimonials/testimonial-2-poster.jpg",
   },
   {
@@ -471,8 +471,8 @@ export const VIDEO_TESTIMONIALS: VideoTestimonial[] = [
     quote:
       "Cinematic short-form storytelling built to deepen audience trust and position coaches as an undeniable authority in their niche.",
     duration: "0:46",
+    streamUrl: "https://drive.usercontent.google.com/download?id=1xLQ_kYxD1FpkckAVnnM9scn8gZzvwJeu&export=download&confirm=t",
     videoUrl: "https://drive.google.com/file/d/1xLQ_kYxD1FpkckAVnnM9scn8gZzvwJeu/preview",
-    driveViewUrl: "https://drive.google.com/file/d/1xLQ_kYxD1FpkckAVnnM9scn8gZzvwJeu/view",
     posterUrl: "/testimonials/testimonial-1-poster.jpg",
   },
 ];

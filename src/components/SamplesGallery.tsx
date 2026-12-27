@@ -1,6 +1,6 @@
 import { useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Play, Maximize2, X, Check, ArrowUpRight, ExternalLink } from "lucide-react";
+import { Play, Maximize2, X, Check, ArrowUpRight } from "lucide-react";
 import {
   SAMPLE_CATEGORIES,
   WORK_SAMPLES,
@@ -9,6 +9,7 @@ import {
 } from "../data/hookline";
 import { trackEvent } from "../utils/tracking";
 import { useModalA11y } from "../hooks/useModalA11y";
+import DriveVideoPlayer from "./DriveVideoPlayer";
 
 function SampleVisual({ sample, expanded = false }: { sample: WorkSample; expanded?: boolean }) {
   const heightClass = expanded
@@ -20,7 +21,6 @@ function SampleVisual({ sample, expanded = false }: { sample: WorkSample; expand
       : "aspect-[16/9]";
 
   if (sample.videoUrl) {
-    const isDriveEmbed = sample.videoUrl.includes("drive.google.com");
     const posterSrc = sample.posterUrl || sample.thumbnailUrl;
 
     return (
@@ -28,24 +28,12 @@ function SampleVisual({ sample, expanded = false }: { sample: WorkSample; expand
         className={`relative w-full overflow-hidden rounded-xl border border-white/10 bg-black ${heightClass}`}
       >
         {expanded ? (
-          isDriveEmbed ? (
-            <iframe
-              src={sample.videoUrl}
-              title={sample.title}
-              allow="autoplay; fullscreen"
-              allowFullScreen
-              loading="lazy"
-              className="h-full w-full border-0"
-            />
-          ) : (
-            <video
-              src={sample.videoUrl}
-              controls
-              autoPlay
-              playsInline
-              className="h-full w-full object-contain"
-            />
-          )
+          <DriveVideoPlayer
+            streamUrl={sample.streamUrl}
+            embedUrl={sample.videoUrl}
+            posterUrl={posterSrc}
+            title={sample.title}
+          />
         ) : (
           <>
             {posterSrc ? (
@@ -288,18 +276,6 @@ export default function SamplesGallery({ onOpenBooking }: SamplesGalleryProps) {
                     Build This For My Profile
                     <ArrowUpRight className="h-4 w-4" />
                   </button>
-
-                  {selectedSample.driveViewUrl && (
-                    <a
-                      href={selectedSample.driveViewUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-white/15 bg-obsidian/80 px-4 py-2.5 text-xs font-semibold text-muted transition-colors hover:border-white/30 hover:text-ink"
-                    >
-                      Open Video in Google Drive
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  )}
                 </div>
               </div>
             </motion.div>

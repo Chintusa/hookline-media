@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "skills": {
+    "web-design-system": {
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-design-system/SKILL.md",
+      "computedHash": "7623f5ef8b6b12c0a099e580e400116638ff51b593bb59d2773f895ee771a527"
+    },
+    "web-performance-optimization": {
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-performance-optimization/SKILL.md",
+      "computedHash": "752937d9dc6b5981beb74a3f8a43d7e6f7f39e950cfae12b03b6dfc64786f482"
+    },
+    "web-project-brainstorming": {
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-project-brainstorming/SKILL.md",
+      "computedHash": "13d47b7270be745da3dcf9fab913f889188e59836d996307c595640ce0b77c7c"
+    },
+    "web-review": {
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github",
+      "skillPath": "skills/web-review/SKILL.md",
+      "computedHash": "e75f4e178dd0ba8be1537c610462e649b89fcd37fa29b6b3bfcd34beaa00b300"
+    },
+    "write-design-md": {
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github",
+      "skillPath": "skills/write-design-md/SKILL.md",
+      "computedHash": "df6835c5649943e59998cb978b8a695dc1f20c1b43e14d1533bb79ea7f7582ba"
+    },
+    "zapier-make-patterns": {
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github",
+      "skillPath": "skills/zapier-make-patterns/SKILL.md",
+      "computedHash": "824f1cd5fc6fda31fadef35f5b24f334450bebee642474fdc79ed3368748e272"
+    },
+    "zod-validation-expert": {
+      "source": "sickn33/agentic-awesome-skills",
+      "sourceType": "github",
+      "skillPath": "skills/zod-validation-expert/SKILL.md",
+      "computedHash": "8775d2fa7e2bddaecf8a6c8af51cfaad1775502921a23446765b012896bf7da6"
+    }
+  }
+}

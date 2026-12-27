@@ -1,0 +1,30 @@
+
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+build/
+
+# Large local video copies (hosted on Google Drive instead)
+public/videos/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea/

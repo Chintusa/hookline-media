@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #09090b;
+    color: #f4f4f5;
+    font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  section[id] {
+    scroll-margin-top: 84px;
+  }
+
+  :focus-visible {
+    outline: 2px solid #c6f135;
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle editorial grid surface mask */
+.grid-mask {
+  mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 55%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 65% at 50% 0%, #000 55%, transparent 100%);
+}
+
+/* Skip rendering cost of far-below-fold sections until scrolled near */
+.defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
+}

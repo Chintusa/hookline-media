@@ -72,7 +72,7 @@ function SampleVisual({ sample, expanded = false }: { sample: WorkSample; expand
           height={sample.format === "9:16" ? 1280 : 720}
           loading={expanded ? "eager" : "lazy"}
           decoding="async"
-          className="h-full w-full object-cover"
+          className="h-full w-full bg-white object-contain"
         />
       </div>
     );

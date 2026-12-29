@@ -96,27 +96,16 @@ export default function BeforeAfterShowcase({ onOpenBooking }: BeforeAfterShowca
                 {/* Proof Visual / Action Card */}
                 <div className="flex flex-col justify-between rounded-xl border border-white/10 bg-obsidian/80 p-5 lg:col-span-4">
                   {item.screenshotUrl ? (
-                    <div className="space-y-3">
+                    <div className="flex flex-1 items-center justify-center">
                       <img
                         src={item.screenshotUrl}
                         alt={`${item.clientLabel} verified growth proof`}
                         width={1200}
-                        height={1200}
+                        height={675}
                         loading="lazy"
                         decoding="async"
-                        className="w-full rounded-lg border border-white/10 object-cover"
+                        className="w-full h-auto rounded-lg border border-white/10 bg-white object-contain"
                       />
-                      {item.secondaryScreenshotUrl && (
-                        <img
-                          src={item.secondaryScreenshotUrl}
-                          alt={`${item.clientLabel} live Instagram profile`}
-                          width={1080}
-                          height={900}
-                          loading="lazy"
-                          decoding="async"
-                          className="max-h-44 w-full rounded-lg border border-white/10 object-cover object-top"
-                        />
-                      )}
                     </div>
                   ) : (
                     <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">

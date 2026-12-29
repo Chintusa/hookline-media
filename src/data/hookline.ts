@@ -212,7 +212,6 @@ export interface Transformation {
   after: string[];
   screenshotNote: string;
   screenshotUrl?: string;
-  secondaryScreenshotUrl?: string;
 }
 
 export const TRANSFORMATIONS: Transformation[] = [
@@ -235,7 +234,24 @@ export const TRANSFORMATIONS: Transformation[] = [
     ],
     screenshotNote: "Verified Instagram Growth — @strongjonfitness",
     screenshotUrl: "/proof/strongjon-before-after.jpg",
-    secondaryScreenshotUrl: "/proof/strongjon-profile.jpg",
+  },
+  {
+    id: "trainwithalki",
+    niche: "Gym + Running · Reel Creator",
+    clientLabel: "Alki (@trainwithalki)",
+    outcomeBadge: "4,253 → 16.2K Followers (+11.9K)",
+    before: [
+      "4,253 followers across 235 posts with slower organic momentum",
+      "Consistent fitness niche presence, but untapped Reel reach",
+      "Smaller audience funneling into coaching & brand partnerships",
+    ],
+    after: [
+      "Scaled to 16.2K followers across 440 posts (~3.8× audience growth)",
+      "Consistent Reel output turning profile views into new followers",
+      "Stronger social proof driving coaching Typeform enquiries & links",
+    ],
+    screenshotNote: "Verified Instagram Growth — @trainwithalki",
+    screenshotUrl: "/proof/trainwithalki-before-after.jpg",
   },
   {
     id: "ph-training",
@@ -380,6 +396,23 @@ export const WORK_SAMPLES: WorkSample[] = [
     thumbnailUrl: "/proof/strongjon-before-after.jpg",
   },
   {
+    id: "sample-trainwithalki-proof",
+    title: "@trainwithalki — 4,253 to 16.2K Followers",
+    category: "Client Proof",
+    format: "16:9",
+    summary:
+      "Verified Instagram growth for Gym + Running Reel creator Alki across 205 additional posts.",
+    detail:
+      "Grew @trainwithalki from 4,253 followers (235 posts) to 16.2K followers (440 posts), multiplying profile reach and authority supporting his Typeform coaching links.",
+    deliverables: [
+      "~3.8× follower growth (+11.9K)",
+      "235 → 440 posts published",
+      "Consistent Reel reach engine",
+      "Stronger profile authority",
+    ],
+    thumbnailUrl: "/proof/trainwithalki-before-after.jpg",
+  },
+  {
     id: "sample-showcase-5",
     title: "PH Training (@phtrainingchicago) — Fitness Coach Reel",
     category: "Short-Form Edits",
@@ -497,7 +530,6 @@ export const TEXT_TESTIMONIALS: TextTestimonial[] = [
       "Consistent content volume and sharp niche positioning transformed @strongjonfitness from 697 followers to 5,572+ with 2,943 posts and a dedicated Results showcase.",
     rating: 5,
     avatarInitials: "JV",
-    avatarUrl: "/proof/strongjon-profile.jpg",
   },
   {
     id: "txt-lachlan",
@@ -510,14 +542,14 @@ export const TEXT_TESTIMONIALS: TextTestimonial[] = [
     avatarInitials: "LP",
   },
   {
-    id: "txt-slot-4",
-    name: "Your Next Case Study",
-    niche: "Coach / Consultant / Service Brand",
-    result: "60 min/wk Input",
+    id: "txt-alki",
+    name: "Alki",
+    niche: "Gym + Running Creator (@trainwithalki)",
+    result: "4,253 → 16.2K Followers",
     quote:
-      "We partner with a focused roster of coaches and business owners each month to turn ~1 hour of weekly filming into a consistent inbound client engine.",
+      "Consistent short-form output grew @trainwithalki from 4,253 followers (235 posts) to 16.2K followers (440 posts)—multiplying reach and credibility across his profile.",
     rating: 5,
-    avatarInitials: "HM",
+    avatarInitials: "AK",
   },
 ];
 
